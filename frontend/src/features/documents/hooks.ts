@@ -9,5 +9,11 @@ export function useDocuments(params: GetDocumentsParams) {
     queryKey: ["documents", params],
     queryFn: () => getDocuments(params),
     placeholderData: keepPreviousData,
+    refetchInterval: (query) => {
+      const hasActiveUpload = query.state.data?.content.some(
+        (doc) => doc.status === "PROCESSING" || doc.status === "UPLOADING",
+      );
+      return hasActiveUpload ? 3000 : false;
+    },
   });
 }
