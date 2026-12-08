@@ -1,8 +1,11 @@
 import { Link, useParams } from "react-router";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import AddToCollection from "@/features/documents/AddToCollection";
 import DocumentHeader from "@/features/documents/DocumentHeader";
 import MetadataPanel from "@/features/documents/MetadataPanel";
 import PreviewPanel from "@/features/documents/PreviewPanel";
+import TagEditor from "@/features/documents/TagEditor";
 import VersionsPanel from "@/features/documents/VersionsPanel";
 import { useDocument } from "@/features/documents/hooks";
 
@@ -40,6 +43,24 @@ export default function DocumentDetailPage() {
           <PreviewPanel documentId={data.id} />
         </div>
         <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Tags</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <TagEditor documentId={data.id} tags={data.tags} />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Collections</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <AddToCollection documentId={data.id} />
+            </CardContent>
+          </Card>
+
           <MetadataPanel metadata={data.metadata} />
           <VersionsPanel versions={data.versions} />
         </div>
