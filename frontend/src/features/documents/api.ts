@@ -1,5 +1,5 @@
 import apiClient from "@/api/client";
-import type { Document, Page } from "@/types";
+import type { Document, DocumentDetail, Page } from "@/types";
 
 export interface GetDocumentsParams {
   page: number;
@@ -34,4 +34,41 @@ export async function uploadDocument(
   });
 
   return response.data;
+}
+
+export async function getDocument(id: number): Promise<DocumentDetail> {
+  const response = await apiClient.get<DocumentDetail>(`/documents/${id}`);
+  return response.data;
+}
+
+export async function renameDocument(
+  id: number,
+  name: string,
+): Promise<Document> {
+  const response = await apiClient.patch<Document>(`/documents/${id}`, {
+    name,
+  });
+  return response.data;
+}
+
+export async function deleteDocument(id: number): Promise<void> {
+  await apiClient.delete(`/documents/${id}`);
+}
+
+async function fetchDocumentBlob(
+  id: number,
+  action: "download" | "preview",
+): Promise<Blob> {
+  const response = await apiClient.get<Blob>(`/documents/${id}/${action}`, {
+    responseType: "blob",
+  });
+  return response.data;
+}
+
+export function downloadDocument(id: number): Promise<Blob> {
+  return fetchDocumentBlob(id, "download");
+}
+
+export function getPreview(id: number): Promise<Blob> {
+  return fetchDocumentBlob(id, "preview");
 }
