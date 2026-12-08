@@ -17,3 +17,21 @@ export async function getDocuments(
   });
   return response.data;
 }
+
+export async function uploadDocument(
+  file: File,
+  onProgress: (percent: number) => void,
+): Promise<Document> {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await apiClient.post<Document>("/documents", formData, {
+    onUploadProgress: (event) => {
+      if (event.total) {
+        onProgress(Math.round((event.loaded * 100) / event.total));
+      }
+    },
+  });
+
+  return response.data;
+}

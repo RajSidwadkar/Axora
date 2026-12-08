@@ -1,4 +1,7 @@
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
+import { Upload } from "lucide-react";
 import { useSearchParams } from "react-router";
 import Pagination from "@/components/Pagination";
 import { Button } from "@/components/ui/button";
@@ -6,6 +9,7 @@ import DocumentFilters, {
   type DocumentFiltersValue,
 } from "@/features/documents/DocumentFilters";
 import DocumentsTable from "@/features/documents/DocumentsTable";
+import UploadDialog from "@/features/documents/UploadDialog";
 import { useDocuments } from "@/features/documents/hooks";
 
 const PAGE_SIZE = 10;
@@ -23,6 +27,8 @@ function getErrorMessage(error: unknown): string {
 }
 
 export default function DocumentsPage() {
+  const queryClient = useQueryClient();
+  const [uploadOpen, setUploadOpen] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
 
   const q = searchParams.get("q") ?? "";
@@ -64,7 +70,19 @@ export default function DocumentsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold tracking-tight">Documents</h1>
+        <Button onClick={() => setUploadOpen(true)}>
+          <Upload />
+          Upload
+        </Button>
       </div>
+
+      <UploadDialog
+        open={uploadOpen}
+        onOpenChange={setUploadOpen}
+        onUploaded={() =>
+          queryClient.invalidateQueries({ queryKey: ["documents"] })
+        }
+      />
 
       <DocumentFilters
         value={{ q, status, sort }}
