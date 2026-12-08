@@ -8,6 +8,12 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores(['dist']),
   {
+    rules: {
+  'react-refresh/only-export-components': [
+    'warn',
+    { allowConstantExport: true, allowExportNames: ['buttonVariants', 'badgeVariants'] },
+  ],
+  },
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
