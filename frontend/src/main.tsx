@@ -7,11 +7,31 @@ import { queryClient } from "@/lib/queryClient";
 import { router } from "@/routes";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-      <Toaster />
-    </QueryClientProvider>
-  </StrictMode>,
-);
+async function enableMocking() {
+  if (import.meta.env.VITE_USE_MOCK !== "true") {
+    return;
+  }
+  const { worker } = await import("@/mocks/browser");
+  await worker.start({
+    onUnhandledFrame({ frame, defaults }) {
+      if (frame.protocol === "http") {
+        const { request } = frame.data as { request: Request };
+        if (!new URL(request.url).pathname.startsWith("/api")) {
+          return;
+        }
+      }
+      defaults.warn();
+    },
+  });
+}
+
+enableMocking().then(() => {
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        <Toaster />
+      </QueryClientProvider>
+    </StrictMode>,
+  );
+});
