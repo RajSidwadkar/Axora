@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router";
+import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import AddToCollection from "@/features/documents/AddToCollection";
@@ -13,24 +14,36 @@ export default function DocumentDetailPage() {
   const { id } = useParams();
   const documentId = Number(id);
   const isValidId = Number.isInteger(documentId) && documentId > 0;
-  const { data, isLoading, isError } = useDocument(documentId);
+  const { data, isLoading, isError, refetch } = useDocument(documentId);
 
   if (isLoading) {
-    return (
-      <p className="py-12 text-center text-sm text-muted-foreground">
-        Loading document...
-      </p>
-    );
+    return <LoadingState label="Loading document..." />;
   }
 
-  if (!isValidId || isError || !data) {
+  if (isError) {
     return (
-      <div className="space-y-4 py-12 text-center">
-        <p className="text-sm text-muted-foreground">Document not found</p>
+      <div className="space-y-4">
+        <ErrorState
+          message="Document not found"
+          onRetry={() => refetch()}
+        />
         <Button variant="outline" render={<Link to="/documents" />}>
           Back to documents
         </Button>
       </div>
+    );
+  }
+
+  if (!isValidId || !data) {
+    return (
+      <EmptyState
+        title="Document not found"
+        action={
+          <Button variant="outline" render={<Link to="/documents" />}>
+            Back to documents
+          </Button>
+        }
+      />
     );
   }
 

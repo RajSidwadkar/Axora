@@ -1,5 +1,7 @@
 import { useState, type KeyboardEvent } from "react";
+import { Menu } from "lucide-react";
 import { useNavigate } from "react-router";
+import Sidebar from "@/components/layout/Sidebar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,10 +13,17 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { useAuthStore } from "@/store/authStore";
 
 export default function Topbar() {
   const [query, setQuery] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
@@ -32,7 +41,34 @@ export default function Topbar() {
 
   return (
     <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border bg-background px-6">
-      <div className="w-full max-w-sm">
+      <div className="flex w-full max-w-sm items-center gap-2">
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+          <SheetTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="md:hidden"
+                aria-label="Open navigation menu"
+              />
+            }
+          >
+            <Menu />
+          </SheetTrigger>
+          <SheetContent side="left" className="w-[240px] p-0 sm:max-w-[240px]">
+            <SheetTitle className="sr-only">Navigation</SheetTitle>
+            <div
+              className="h-full"
+              onClick={(event) => {
+                if ((event.target as HTMLElement).closest("a")) {
+                  setMenuOpen(false);
+                }
+              }}
+            >
+              <Sidebar />
+            </div>
+          </SheetContent>
+        </Sheet>
         <Input
           type="search"
           placeholder="Search documents"

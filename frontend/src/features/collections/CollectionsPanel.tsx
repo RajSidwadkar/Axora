@@ -3,6 +3,7 @@ import axios from "axios";
 import { Plus } from "lucide-react";
 import { Link } from "react-router";
 import { toast } from "sonner";
+import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -43,6 +44,7 @@ export default function CollectionsPanel() {
     isLoading,
     isError,
     error,
+    refetch,
   } = useCollections();
   const createCollection = useCreateCollection();
   const removeFromCollection = useRemoveFromCollection();
@@ -104,20 +106,17 @@ export default function CollectionsPanel() {
         </Button>
       </div>
 
-      {isLoading && (
-        <p className="text-sm text-muted-foreground">Loading collections...</p>
-      )}
+      {isLoading && <LoadingState label="Loading collections..." />}
 
       {isError && (
-        <p className="text-sm text-destructive">
-          {getErrorMessage(error, "Failed to load collections")}
-        </p>
+        <ErrorState
+          message={getErrorMessage(error, "Failed to load collections")}
+          onRetry={() => refetch()}
+        />
       )}
 
       {!isLoading && !isError && collections.length === 0 && (
-        <p className="py-6 text-center text-sm text-muted-foreground">
-          No collections yet
-        </p>
+        <EmptyState title="No collections yet" />
       )}
 
       {!isLoading && !isError && collections.length > 0 && (

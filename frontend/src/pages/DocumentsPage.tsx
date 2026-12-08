@@ -4,6 +4,7 @@ import axios from "axios";
 import { Upload } from "lucide-react";
 import { useSearchParams } from "react-router";
 import Pagination from "@/components/Pagination";
+import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import DocumentFilters, {
   type DocumentFiltersValue,
@@ -91,26 +92,18 @@ export default function DocumentsPage() {
         }
       />
 
-      {isLoading && (
-        <p className="py-12 text-center text-sm text-muted-foreground">
-          Loading documents...
-        </p>
-      )}
+      {isLoading && <LoadingState label="Loading documents..." />}
 
       {isError && (
-        <div className="flex items-center justify-between gap-4 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
-          <span>{getErrorMessage(error)}</span>
-          <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Try again
-          </Button>
-        </div>
+        <ErrorState
+          message={getErrorMessage(error)}
+          onRetry={() => refetch()}
+        />
       )}
 
       {!isLoading && !isError && data && (
         data.content.length === 0 ? (
-          <p className="py-12 text-center text-sm text-muted-foreground">
-            No documents found
-          </p>
+          <EmptyState title="No documents found" />
         ) : (
           <div className="space-y-4">
             <DocumentsTable documents={data.content} />

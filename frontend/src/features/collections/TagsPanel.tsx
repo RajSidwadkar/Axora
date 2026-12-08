@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import axios from "axios";
 import { X } from "lucide-react";
 import { toast } from "sonner";
+import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,7 +23,7 @@ function getErrorMessage(error: unknown, fallback: string): string {
 }
 
 export default function TagsPanel() {
-  const { data: tags = [], isLoading, isError, error } = useTags();
+  const { data: tags = [], isLoading, isError, error, refetch } = useTags();
   const createTag = useCreateTag();
   const deleteTag = useDeleteTag();
   const [name, setName] = useState("");
@@ -72,18 +73,17 @@ export default function TagsPanel() {
         </Button>
       </form>
 
-      {isLoading && (
-        <p className="text-sm text-muted-foreground">Loading tags...</p>
-      )}
+      {isLoading && <LoadingState label="Loading tags..." />}
 
       {isError && (
-        <p className="text-sm text-destructive">
-          {getErrorMessage(error, "Failed to load tags")}
-        </p>
+        <ErrorState
+          message={getErrorMessage(error, "Failed to load tags")}
+          onRetry={() => refetch()}
+        />
       )}
 
       {!isLoading && !isError && tags.length === 0 && (
-        <p className="py-6 text-sm text-muted-foreground">No tags yet</p>
+        <EmptyState title="No tags yet" />
       )}
 
       {!isLoading && !isError && tags.length > 0 && (
