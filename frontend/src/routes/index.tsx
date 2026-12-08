@@ -5,7 +5,9 @@ import CollectionsPage from "@/pages/CollectionsPage";
 import DocumentDetailPage from "@/pages/DocumentDetailPage";
 import DocumentsPage from "@/pages/DocumentsPage";
 import LoginPage from "@/pages/LoginPage";
+import NotFoundPage from "@/pages/NotFoundPage";
 import RegisterPage from "@/pages/RegisterPage";
+import RouteErrorPage from "@/pages/RouteErrorPage";
 import AdminRoute from "@/routes/AdminRoute";
 import GuestRoute from "@/routes/GuestRoute";
 import ProtectedRoute from "@/routes/ProtectedRoute";
@@ -14,9 +16,11 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: <Navigate to="/documents" replace />,
+    errorElement: <RouteErrorPage />,
   },
   {
     element: <GuestRoute />,
+    errorElement: <RouteErrorPage />,
     children: [
       { path: "/login", element: <LoginPage /> },
       { path: "/register", element: <RegisterPage /> },
@@ -24,6 +28,7 @@ export const router = createBrowserRouter([
   },
   {
     element: <ProtectedRoute />,
+    errorElement: <RouteErrorPage />,
     children: [
       {
         element: <AppLayout />,
@@ -38,5 +43,10 @@ export const router = createBrowserRouter([
         ],
       },
     ],
+  },
+  {
+    path: "*",
+    element: <NotFoundPage />,
+    errorElement: <RouteErrorPage />,
   },
 ]);
