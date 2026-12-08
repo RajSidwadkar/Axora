@@ -1,0 +1,10 @@
+import { Navigate, Outlet } from "react-router";
+import { useAuthStore } from "@/store/authStore";
+
+export default function GuestRoute() {
+  const token = useAuthStore((state) => state.token);
+  if (token) {
+    return <Navigate to="/documents" replace />;
+  }
+  return <Outlet />;
+}
