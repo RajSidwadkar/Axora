@@ -1,4 +1,12 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Link } from "react-router";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -11,10 +19,14 @@ import { formatBytes, formatDate } from "@/lib/format";
 import type { DocumentVersion } from "@/types";
 
 interface VersionsPanelProps {
+  documentId: number;
   versions: DocumentVersion[];
 }
 
-export default function VersionsPanel({ versions }: VersionsPanelProps) {
+export default function VersionsPanel({
+  documentId,
+  versions,
+}: VersionsPanelProps) {
   const sorted = [...versions].sort(
     (a, b) => b.versionNumber - a.versionNumber,
   );
@@ -23,6 +35,17 @@ export default function VersionsPanel({ versions }: VersionsPanelProps) {
     <Card>
       <CardHeader>
         <CardTitle>Versions</CardTitle>
+        {versions.length > 1 && (
+          <CardAction>
+            <Button
+              variant="outline"
+              size="sm"
+              render={<Link to={`/documents/${documentId}/compare`} />}
+            >
+              Compare versions
+            </Button>
+          </CardAction>
+        )}
       </CardHeader>
       <CardContent>
         <Table>

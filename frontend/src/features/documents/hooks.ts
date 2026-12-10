@@ -11,6 +11,7 @@ import {
   renameDocument,
   type GetDocumentsParams,
 } from "@/features/documents/api";
+import { getCompare } from "@/features/documents/compareApi";
 
 export function useDocuments(params: GetDocumentsParams) {
   return useQuery({
@@ -31,6 +32,25 @@ export function useDocument(id: number) {
     queryKey: ["document", id],
     queryFn: () => getDocument(id),
     enabled: Number.isInteger(id) && id > 0,
+  });
+}
+
+export function useCompare(
+  id: number,
+  from?: number | null,
+  to?: number | null,
+) {
+  const hasValidVersions =
+    typeof from === "number" &&
+    typeof to === "number" &&
+    Number.isFinite(from) &&
+    Number.isFinite(to) &&
+    from !== to;
+
+  return useQuery({
+    queryKey: ["compare", id, from, to],
+    queryFn: () => getCompare(id, from as number, to as number),
+    enabled: Number.isInteger(id) && id > 0 && hasValidVersions,
   });
 }
 
