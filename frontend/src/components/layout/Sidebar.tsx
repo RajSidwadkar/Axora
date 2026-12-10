@@ -1,5 +1,11 @@
 import { NavLink } from "react-router";
-import { FileText, FolderOpen, Shield, type LucideIcon } from "lucide-react";
+import {
+  FileText,
+  FolderOpen,
+  LayoutDashboard,
+  Shield,
+  type LucideIcon,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/authStore";
 
@@ -11,6 +17,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
+  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/documents", label: "Documents", icon: FileText },
   { to: "/collections", label: "Collections", icon: FolderOpen },
   { to: "/admin", label: "Admin", icon: Shield, adminOnly: true },

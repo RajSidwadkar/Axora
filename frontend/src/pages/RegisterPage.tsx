@@ -83,7 +83,7 @@ export default function RegisterPage() {
     onSuccess: (data) => {
       setAuth(data.token, data.user);
       toast.success("Account created");
-      navigate("/documents");
+      navigate("/dashboard");
     },
     onError: (error: unknown) => {
       const message = axios.isAxiosError<{ message?: string }>(error)
