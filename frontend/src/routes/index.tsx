@@ -7,6 +7,7 @@ import DocumentDetailPage from "@/pages/DocumentDetailPage";
 import DocumentsPage from "@/pages/DocumentsPage";
 import LoginPage from "@/pages/LoginPage";
 import NotFoundPage from "@/pages/NotFoundPage";
+import NotificationsPage from "@/pages/NotificationsPage";
 import RegisterPage from "@/pages/RegisterPage";
 import RouteErrorPage from "@/pages/RouteErrorPage";
 import AdminRoute from "@/routes/AdminRoute";
@@ -38,6 +39,7 @@ export const router = createBrowserRouter([
           { path: "/documents", element: <DocumentsPage /> },
           { path: "/documents/:id", element: <DocumentDetailPage /> },
           { path: "/collections", element: <CollectionsPage /> },
+          { path: "/notifications", element: <NotificationsPage /> },
           {
             element: <AdminRoute />,
             children: [{ path: "/admin", element: <AdminPage /> }],

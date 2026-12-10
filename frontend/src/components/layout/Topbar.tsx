@@ -1,7 +1,8 @@
 import { useState, type KeyboardEvent } from "react";
-import { Menu } from "lucide-react";
-import { useNavigate } from "react-router";
+import { Bell, Menu } from "lucide-react";
+import { Link, useNavigate } from "react-router";
 import Sidebar from "@/components/layout/Sidebar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -19,6 +20,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useNotifications } from "@/features/notifications/hooks";
 import { useAuthStore } from "@/store/authStore";
 
 export default function Topbar() {
@@ -27,6 +29,8 @@ export default function Topbar() {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
+  const { data: notifications } = useNotifications();
+  const unreadCount = notifications?.filter((item) => !item.read).length ?? 0;
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Enter") {
@@ -77,18 +81,34 @@ export default function Topbar() {
           onKeyDown={handleKeyDown}
         />
       </div>
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="ghost" />}>
-          {user?.name ?? "Account"}
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>{user?.email ?? ""}</DropdownMenuLabel>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <div className="flex items-center gap-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="relative"
+          aria-label="Notifications"
+          render={<Link to="/notifications" />}
+        >
+          <Bell />
+          {unreadCount > 0 && (
+            <Badge className="absolute -top-1 -right-1 h-4 min-w-4 rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white">
+              {unreadCount}
+            </Badge>
+          )}
+        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button variant="ghost" />}>
+            {user?.name ?? "Account"}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>{user?.email ?? ""}</DropdownMenuLabel>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
     </header>
   );
 }

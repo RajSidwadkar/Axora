@@ -87,3 +87,16 @@ export interface DashboardStats {
   processing: number;
   failed: number;
 }
+
+export type NotificationType =
+  | "PROCESSING_COMPLETE"
+  | "PROCESSING_FAILED"
+  | "DUPLICATE_FOUND";
+
+export interface Notification {
+  id: number;
+  type: NotificationType;
+  message: string;
+  read: boolean;
+  createdAt: string;
+}
