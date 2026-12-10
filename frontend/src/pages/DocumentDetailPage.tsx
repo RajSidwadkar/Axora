@@ -75,7 +75,7 @@ export default function DocumentDetailPage() {
           </Card>
 
           <MetadataPanel metadata={data.metadata} />
-          <VersionsPanel versions={data.versions} />
+          <VersionsPanel documentId={data.id} versions={data.versions} />
         </div>
       </div>
     </div>
