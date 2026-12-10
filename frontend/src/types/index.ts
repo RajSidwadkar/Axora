@@ -81,11 +81,27 @@ export interface AuditLog {
   details: string | null;
 }
 
+export interface FileTypeStat {
+  type: string;
+  count: number;
+  bytes: number;
+}
+
+export interface CollectionSummary {
+  id: number;
+  name: string;
+  documentCount: number;
+}
+
 export interface DashboardStats {
   total: number;
   ready: number;
   processing: number;
   failed: number;
+  totalStorageBytes: number;
+  storageQuotaBytes: number;
+  byFileType: FileTypeStat[];
+  topCollections: CollectionSummary[];
 }
 
 export type NotificationType =
