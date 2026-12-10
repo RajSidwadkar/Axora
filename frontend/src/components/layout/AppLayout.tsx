@@ -10,7 +10,7 @@ export default function AppLayout() {
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="flex-1 overflow-y-auto bg-zinc-50/70 p-6 dark:bg-zinc-950/40">
           <Outlet />
         </main>
       </div>
