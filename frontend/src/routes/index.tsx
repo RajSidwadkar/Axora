@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router";
 import AppLayout from "@/components/layout/AppLayout";
 import AdminPage from "@/pages/AdminPage";
 import CollectionsPage from "@/pages/CollectionsPage";
+import DashboardPage from "@/pages/DashboardPage";
 import DocumentDetailPage from "@/pages/DocumentDetailPage";
 import DocumentsPage from "@/pages/DocumentsPage";
 import LoginPage from "@/pages/LoginPage";
@@ -15,7 +16,7 @@ import ProtectedRoute from "@/routes/ProtectedRoute";
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <Navigate to="/documents" replace />,
+    element: <Navigate to="/dashboard" replace />,
     errorElement: <RouteErrorPage />,
   },
   {
@@ -33,6 +34,7 @@ export const router = createBrowserRouter([
       {
         element: <AppLayout />,
         children: [
+          { path: "/dashboard", element: <DashboardPage /> },
           { path: "/documents", element: <DocumentsPage /> },
           { path: "/documents/:id", element: <DocumentDetailPage /> },
           { path: "/collections", element: <CollectionsPage /> },

@@ -28,7 +28,7 @@ export default function LoginPage() {
     mutationFn: login,
     onSuccess: (data) => {
       setAuth(data.token, data.user);
-      navigate("/documents");
+      navigate("/dashboard");
     },
     onError: (error: unknown) => {
       const message = axios.isAxiosError<{ message?: string }>(error)

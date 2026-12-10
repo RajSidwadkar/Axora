@@ -80,3 +80,10 @@ export interface AuditLog {
   timestamp: string;
   details: string | null;
 }
+
+export interface DashboardStats {
+  total: number;
+  ready: number;
+  processing: number;
+  failed: number;
+}
